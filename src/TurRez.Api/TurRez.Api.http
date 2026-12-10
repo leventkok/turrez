@@ -1,6 +1,32 @@
 @TurRez.Api_HostAddress = http://localhost:5235
 
-GET {{TurRez.Api_HostAddress}}/weatherforecast/
+### Tüm oteller
+GET {{TurRez.Api_HostAddress}}/api/oteller
 Accept: application/json
 
-###
+### Id ile otel
+GET {{TurRez.Api_HostAddress}}/api/oteller/2
+Accept: application/json
+
+### Yeni otel ekle
+POST {{TurRez.Api_HostAddress}}/api/oteller
+Content-Type: application/json
+
+{
+  "ad": "Swissotel",
+  "sehir": "İzmir",
+  "yildiz": 5,
+  "gecelikFiyat": 15000
+}
+
+
+### Otel güncelle
+PUT {{TurRez.Api_HostAddress}}/api/oteller/1
+Content-Type: application/json
+
+{
+  "ad": "Akra Otel",
+  "sehir": "Antalya",
+  "yildiz": 5,
+  "gecelikFiyat": 27500
+}
