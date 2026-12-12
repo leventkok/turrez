@@ -25,8 +25,12 @@ PUT {{TurRez.Api_HostAddress}}/api/oteller/1
 Content-Type: application/json
 
 {
-  "ad": "Akra Otel",
+  "ad": "Kremlin Palace",
   "sehir": "Antalya",
   "yildiz": 5,
   "gecelikFiyat": 27500
 }
+
+
+### Otel sil
+DELETE {{TurRez.Api_HostAddress}}/api/oteller/3
