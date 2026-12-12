@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using TurRez.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,18 @@ builder.Services.AddSingleton<IOtelServisi, OtelServisi>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+
+app.Use(async (context, next) => {
+
+    var sure = Stopwatch.StartNew();
+
+
+    await next(context);
+
+    Console.WriteLine($"{context.Request.Method} {context.Request.Path} -> {context.Response.StatusCode} ({sure.ElapsedMilliseconds} ms)");
+
+});
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

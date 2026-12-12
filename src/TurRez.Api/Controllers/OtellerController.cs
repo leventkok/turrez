@@ -1,8 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-namespace TurRez.Api.Controllers;
 
 using TurRez.Api.Models;
 using TurRez.Api.Services;
+
+namespace TurRez.Api.Controllers;
+
+
 
 [ApiController]
 [Route("api/[controller]")]
