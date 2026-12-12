@@ -34,3 +34,35 @@ Content-Type: application/json
 
 ### Otel sil
 DELETE {{TurRez.Api_HostAddress}}/api/oteller/3
+
+
+### [400 beklenir] Ad yok
+
+POST {{TurRez.Api_HostAddress}}/api/oteller
+Content-Type: application/json
+{
+  "sehir": "Antalya",
+  "yildiz": 5,
+  "GecelikFiyat": 10000
+}
+
+### [400 beklenir] 99 yıldız
+
+POST {{TurRez.Api_HostAddress}}/api/oteller
+Content-Type: application/json
+{
+  "ad": "Uzay Oteli",
+  "sehir": "Antalya",
+  "yildiz": 99,
+  "gecelikFiyat": 10000
+}
+
+### [400 beklenir] Negatif fiyat
+POST {{TurRez.Api_HostAddress}}/api/oteller
+Content-Type: application/json
+{
+  "ad": "Bedava Otel",
+  "sehir": "Antalya",
+  "yildiz": 3,
+  "gecelikFiyat": -500
+}
