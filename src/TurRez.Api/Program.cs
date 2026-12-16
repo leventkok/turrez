@@ -1,4 +1,6 @@
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using TurRez.Api.Data;
 using TurRez.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,7 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
-builder.Services.AddSingleton<IOtelServisi, OtelServisi>();
+builder.Services.AddScoped<IOtelServisi, EfOtelServisi>();
+builder.Services.AddDbContext<TurRezDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("TurRezDb")));
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
