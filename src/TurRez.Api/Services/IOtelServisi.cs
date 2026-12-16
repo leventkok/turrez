@@ -5,14 +5,14 @@ namespace TurRez.Api.Services
 
     public interface IOtelServisi
     {
-        List<Otel> GetAll();
-        Otel? GetById(int id);
+        Task<List<Otel>> GetAllAsync();
+        Task<Otel?>GetByIdAsync(int id);
 
-        Otel Add(Otel otel);
+        Task<Otel> AddAsync(Otel otel);
 
-        bool Update(int id, Otel guncelOtel);
+        Task<bool> UpdateAsync(int id, Otel guncelOtel);
 
-        bool Delete(int id);
+        Task<bool> DeleteAsync(int id);
 
 
 

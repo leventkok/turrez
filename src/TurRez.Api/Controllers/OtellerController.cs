@@ -21,18 +21,18 @@ public class OtellerController : ControllerBase
 
 
     [HttpGet]
-    public ActionResult<List<Otel>> GetAll()
+    public  async Task<ActionResult<List<Otel>>> GetAll()
     {
-        return Ok(_servis.GetAll());
+        return Ok(await _servis.GetAllAsync());
     }
 
 
 
     [HttpGet("{id}")]
-    public ActionResult<Otel> GetById(int id)
+    public async Task<ActionResult<Otel>> GetById(int id)
     {
 
-        var bulunan = _servis.GetById(id);
+        var bulunan = await _servis.GetByIdAsync(id);
 
         if (bulunan is null)
         {
@@ -45,18 +45,18 @@ public class OtellerController : ControllerBase
 
 
     [HttpPost]
-    public ActionResult<Otel> Create(Otel otel)
+    public async Task<ActionResult<Otel>> Create(Otel otel)
     {
-        var eklenen = _servis.Add(otel);
+        var eklenen = await _servis.AddAsync(otel);
 
         return CreatedAtAction(nameof(GetById), new { id = eklenen.Id }, eklenen);
         
     }
 
     [HttpPut("{id}")]
-    public IActionResult Update(int id, Otel guncelOtel)
+    public async Task<IActionResult> Update(int id, Otel guncelOtel)
     {
-        bool basarili = _servis.Update(id, guncelOtel);
+        bool basarili = await _servis.UpdateAsync(id, guncelOtel);
 
 
         if(!basarili)
@@ -72,9 +72,9 @@ public class OtellerController : ControllerBase
 
 
     [HttpDelete("{id}")]
-    public IActionResult Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
-        var silinen = _servis.Delete(id);
+        var silinen = await _servis.DeleteAsync(id);
 
         if(!silinen)
         {

@@ -1,4 +1,5 @@
-﻿using TurRez.Api.Data;
+﻿using Microsoft.EntityFrameworkCore;
+using TurRez.Api.Data;
 using TurRez.Api.Models;
 
 namespace TurRez.Api.Services
@@ -16,17 +17,17 @@ namespace TurRez.Api.Services
         }
 
 
-        public Otel Add(Otel otel)
+        public async Task<Otel> AddAsync(Otel otel)
         {
             _context.Oteller.Add(otel);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             return otel;
 
         }
 
-        public bool Delete(int id)
+        public async Task<bool> DeleteAsync(int id)
         {
-            var otel = _context.Oteller.FirstOrDefault(o => o.Id == id);
+            var otel = await _context.Oteller.FirstOrDefaultAsync(o => o.Id == id);
 
             if (otel is null)
             {
@@ -34,20 +35,20 @@ namespace TurRez.Api.Services
             }
 
             _context.Oteller.Remove(otel);
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
             return true;
 
 
         }
 
-        public List<Otel> GetAll()
+        public async Task<List<Otel>> GetAllAsync()
         {
-            return _context.Oteller.ToList();
+            return await _context.Oteller.ToListAsync();
         }
 
-        public Otel? GetById(int id)
+        public async Task<Otel?> GetByIdAsync(int id)
         {
-            var otel = _context.Oteller.FirstOrDefault(o => o.Id == id);
+            var otel = await _context.Oteller.FirstOrDefaultAsync(o => o.Id == id);
 
             if (otel is null)
             {
@@ -58,9 +59,9 @@ namespace TurRez.Api.Services
 
         }
 
-        public bool Update(int id, Otel guncelOtel)
+        public async Task<bool> UpdateAsync(int id, Otel guncelOtel)
         {
-            var otel = _context.Oteller.FirstOrDefault(o => o.Id == id);
+            var otel = await _context.Oteller.FirstOrDefaultAsync(o => o.Id == id);
 
             if(otel is null)
             {
@@ -72,7 +73,7 @@ namespace TurRez.Api.Services
             otel.Yildiz = guncelOtel.Yildiz;
             otel.GecelikFiyat = guncelOtel.GecelikFiyat;
 
-            _context.SaveChanges();
+            await _context.SaveChangesAsync();
 
             return true;
 
