@@ -22,4 +22,7 @@ public class Otel
 
 	[Range(1, 1_000_000, ErrorMessage = "Fiyat 1 ile 1.000.000 arasında olmalı")]
 	public decimal GecelikFiyat { get; set; }
+
+
+	public List<OdaTipi> OdaTipleri { get; set; } = [];
 }
