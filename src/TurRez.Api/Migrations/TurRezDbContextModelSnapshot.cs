@@ -46,6 +46,50 @@ namespace TurRez.Api.Migrations
                     b.HasIndex("OtelId");
 
                     b.ToTable("OdaTipleri");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Standart Oda",
+                            Kapasite = 2,
+                            OtelId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Deluxe Oda",
+                            Kapasite = 3,
+                            OtelId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Aile Suiti",
+                            Kapasite = 5,
+                            OtelId = 1
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Ad = "Standart Oda",
+                            Kapasite = 2,
+                            OtelId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Ad = "Deluxe Oda",
+                            Kapasite = 3,
+                            OtelId = 2
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Ad = "Standart Oda",
+                            Kapasite = 2,
+                            OtelId = 3
+                        });
                 });
 
             modelBuilder.Entity("TurRez.Api.Models.Otel", b =>
@@ -76,6 +120,32 @@ namespace TurRez.Api.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Oteller");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Ad = "Rixos",
+                            GecelikFiyat = 25000m,
+                            Sehir = "Antalya",
+                            Yildiz = 5
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Ad = "Kremlin Palace",
+                            GecelikFiyat = 20000m,
+                            Sehir = "Antalya",
+                            Yildiz = 5
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Ad = "Hillside",
+                            GecelikFiyat = 15000m,
+                            Sehir = "Muğla",
+                            Yildiz = 4
+                        });
                 });
 
             modelBuilder.Entity("TurRez.Api.Models.SezonFiyati", b =>
@@ -104,6 +174,104 @@ namespace TurRez.Api.Migrations
                     b.HasIndex("OdaTipiId");
 
                     b.ToTable("SezonFiyatlari");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Baslangic = new DateOnly(2026, 11, 1),
+                            Bitis = new DateOnly(2027, 5, 31),
+                            GecelikFiyat = 12000m,
+                            OdaTipiId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Baslangic = new DateOnly(2027, 6, 1),
+                            Bitis = new DateOnly(2027, 9, 30),
+                            GecelikFiyat = 25000m,
+                            OdaTipiId = 1
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Baslangic = new DateOnly(2026, 11, 1),
+                            Bitis = new DateOnly(2027, 5, 31),
+                            GecelikFiyat = 18000m,
+                            OdaTipiId = 2
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Baslangic = new DateOnly(2027, 6, 1),
+                            Bitis = new DateOnly(2027, 9, 30),
+                            GecelikFiyat = 35000m,
+                            OdaTipiId = 2
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Baslangic = new DateOnly(2026, 11, 1),
+                            Bitis = new DateOnly(2027, 5, 31),
+                            GecelikFiyat = 28000m,
+                            OdaTipiId = 3
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Baslangic = new DateOnly(2027, 6, 1),
+                            Bitis = new DateOnly(2027, 9, 30),
+                            GecelikFiyat = 52000m,
+                            OdaTipiId = 3
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Baslangic = new DateOnly(2026, 11, 1),
+                            Bitis = new DateOnly(2027, 5, 31),
+                            GecelikFiyat = 10000m,
+                            OdaTipiId = 4
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Baslangic = new DateOnly(2027, 6, 1),
+                            Bitis = new DateOnly(2027, 9, 30),
+                            GecelikFiyat = 20000m,
+                            OdaTipiId = 4
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Baslangic = new DateOnly(2026, 11, 1),
+                            Bitis = new DateOnly(2027, 5, 31),
+                            GecelikFiyat = 15000m,
+                            OdaTipiId = 5
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Baslangic = new DateOnly(2027, 6, 1),
+                            Bitis = new DateOnly(2027, 9, 30),
+                            GecelikFiyat = 30000m,
+                            OdaTipiId = 5
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Baslangic = new DateOnly(2026, 11, 1),
+                            Bitis = new DateOnly(2027, 5, 31),
+                            GecelikFiyat = 8000m,
+                            OdaTipiId = 6
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Baslangic = new DateOnly(2027, 6, 1),
+                            Bitis = new DateOnly(2027, 9, 30),
+                            GecelikFiyat = 15000m,
+                            OdaTipiId = 6
+                        });
                 });
 
             modelBuilder.Entity("TurRez.Api.Models.OdaTipi", b =>
