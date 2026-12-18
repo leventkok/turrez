@@ -48,13 +48,11 @@ namespace TurRez.Api.Services
 
         public async Task<Otel?> GetByIdAsync(int id)
         {
-            var otel = await _context.Oteller.FirstOrDefaultAsync(o => o.Id == id);
+            var otel = await _context.Oteller.Include(y => y.OdaTipleri)
+                .ThenInclude(k => k.SezonFiyatlari)
+                .FirstOrDefaultAsync(y => y.Id == id);
 
-            if (otel is null)
-            {
-                return null;
-            }
-
+            
             return otel;
 
         }

@@ -5,7 +5,7 @@ GET {{TurRez.Api_HostAddress}}/api/oteller
 Accept: application/json
 
 ### Id ile otel
-GET {{TurRez.Api_HostAddress}}/api/oteller/2
+GET {{TurRez.Api_HostAddress}}/api/oteller/1
 Accept: application/json
 
 ### Yeni otel ekle

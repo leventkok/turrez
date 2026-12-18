@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using TurRez.Api.Data;
 using TurRez.Api.Services;
 
@@ -12,6 +14,8 @@ builder.Services.AddScoped<IOtelServisi, EfOtelServisi>();
 builder.Services.AddDbContext<TurRezDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("TurRezDb")));
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddControllers().AddJsonOptions(options => options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles);
 
 var app = builder.Build();
 
