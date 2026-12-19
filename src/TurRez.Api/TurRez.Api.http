@@ -67,9 +67,18 @@ Content-Type: application/json
   "gecelikFiyat": -500
 }
 
+
+
+
 ### Müsaitlik: 10-15 Temmuz, 2 kişi
 GET {{TurRez.Api_HostAddress}}/api/oteller/musaitlik?giris=2027-07-10&cikis=2027-07-15&kisi=2
 Accept: application/json
 
 
+### Müsaitlik: sezon geçişi (29 Mayıs - 2 Haziran), 3 kişi
+GET {{TurRez.Api_HostAddress}}/api/oteller/musaitlik?giris=2027-05-29&cikis=2027-06-02&kisi=3
+Accept: application/json
 
+### Müsaitlik: sezon tanımlı değil (Ekim 2027), 2 kişi
+GET {{TurRez.Api_HostAddress}}/api/oteller/musaitlik?giris=2027-10-10&cikis=2027-10-12&kisi=2
+Accept: application/json

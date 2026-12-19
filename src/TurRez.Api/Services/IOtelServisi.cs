@@ -15,7 +15,7 @@ namespace TurRez.Api.Services
         Task<bool> DeleteAsync(int id);
 
 
-        Task<List<OdaTipi>> MusaitOdaTipleriniGetirAsync(DateOnly giris, DateOnly cikis, int kisiSayisi);
+        Task<List<MusaitOdaSonucu>> MusaitOdaTipleriniGetirAsync(DateOnly giris, DateOnly cikis, int kisiSayisi);
 
     }
 }

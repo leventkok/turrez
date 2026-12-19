@@ -83,20 +83,65 @@ namespace TurRez.Api.Services
         }
 
 
-        public async Task<List<OdaTipi>> MusaitOdaTipleriniGetirAsync(DateOnly giris, DateOnly cikis, int kisisayisi)
+        public async Task<List<MusaitOdaSonucu>> MusaitOdaTipleriniGetirAsync(DateOnly giris, DateOnly cikis, int kisisayisi)
         {
-            return await _context.OdaTipleri
+            var odaTipleri = await _context.OdaTipleri
                 .Where(o => o.Kapasite >= kisisayisi)
                 .Where(o => !o.Rezervasyonlar.Any(r => r.GirisTarihi < cikis && r.CikisTarihi > giris))
                 .Include(y => y.Otel)
                 .Include(y => y.SezonFiyatlari)
                 .ToListAsync();
+
+
+            var sonuclar = new List<MusaitOdaSonucu>();
+
+            foreach(var odaTipi in odaTipleri)
+            {
+
+                var toplamFiyat = ToplamFiyatHesapla(odaTipi.SezonFiyatlari, giris, cikis);
+
+                if(toplamFiyat is null)
+                {
+                    continue;
+                }
+
+                var kart = new MusaitOdaSonucu(
+                        OdaTipiId: odaTipi.Id,
+                        OtelAdi: odaTipi.Otel!.Ad,
+                        Sehir: odaTipi.Otel.Sehir,
+                        OdaTipiAdi: odaTipi.Ad,
+                        Kapasite: odaTipi.Kapasite,
+                        GeceSayisi: cikis.DayNumber - giris.DayNumber,
+                        ToplamFiyat: toplamFiyat.Value
+                    );
+
+                sonuclar.Add(kart);
+            }
+            return sonuclar;
         }
 
 
 
+        private static decimal? ToplamFiyatHesapla(List<SezonFiyati>sezonFiyatlari, DateOnly giris, DateOnly cikis)
+        {
+            decimal toplam = 0;
 
+            for(var gece = giris; gece < cikis; gece = gece.AddDays(1))
+            {
+                var sezonFiyati = sezonFiyatlari.FirstOrDefault(t => t.Baslangic <= gece && gece <= t.Bitis);
 
+                if (sezonFiyati is null)
+                {
+                    return null;
+                }
+
+                toplam += sezonFiyati.GecelikFiyat;
+
+                
+            }
+
+            return toplam;
+        }
 
     }
 }
