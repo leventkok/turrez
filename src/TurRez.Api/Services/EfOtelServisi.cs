@@ -43,7 +43,11 @@ namespace TurRez.Api.Services
 
         public async Task<List<Otel>> GetAllAsync()
         {
-            return await _context.Oteller.ToListAsync();
+            var oteller = await _context.Oteller
+                .Include(y => y.OdaTipleri)
+                .ToListAsync();
+
+            return oteller;
         }
 
         public async Task<Otel?> GetByIdAsync(int id)
