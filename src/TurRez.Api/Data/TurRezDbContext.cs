@@ -15,6 +15,8 @@ namespace TurRez.Api.Data
 
         public DbSet<SezonFiyati> SezonFiyatlari => Set<SezonFiyati>();
 
+        public DbSet<Rezervasyon> Rezervasyonlar => Set<Rezervasyon>();
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,6 +28,15 @@ namespace TurRez.Api.Data
             modelBuilder.Entity<SezonFiyati>()
                 .Property(s => s.GecelikFiyat)
                 .HasPrecision(18, 2);
+
+
+            modelBuilder.Entity<Rezervasyon>()
+                .HasOne(s => s.OdaTipi)
+                .WithMany(m => m.Rezervasyonlar)
+                .HasForeignKey(s => s.OdaTipiId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+
 
             // ---------- SEED DATA ----------
 

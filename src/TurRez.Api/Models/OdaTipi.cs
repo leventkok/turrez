@@ -18,5 +18,7 @@ namespace TurRez.Api.Models
 
         public List<SezonFiyati> SezonFiyatlari { get; set; } = [];
 
+        public List<Rezervasyon> Rezervasyonlar { get; set; } = [];
+
     }
 }

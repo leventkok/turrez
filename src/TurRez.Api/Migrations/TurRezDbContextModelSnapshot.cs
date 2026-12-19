@@ -148,6 +148,33 @@ namespace TurRez.Api.Migrations
                         });
                 });
 
+            modelBuilder.Entity("TurRez.Api.Models.Rezervasyon", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateOnly>("CikisTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly>("GirisTarihi")
+                        .HasColumnType("date");
+
+                    b.Property<int>("KisiSayisi")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OdaTipiId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OdaTipiId");
+
+                    b.ToTable("Rezervasyonlar");
+                });
+
             modelBuilder.Entity("TurRez.Api.Models.SezonFiyati", b =>
                 {
                     b.Property<int>("Id")
@@ -285,6 +312,17 @@ namespace TurRez.Api.Migrations
                     b.Navigation("Otel");
                 });
 
+            modelBuilder.Entity("TurRez.Api.Models.Rezervasyon", b =>
+                {
+                    b.HasOne("TurRez.Api.Models.OdaTipi", "OdaTipi")
+                        .WithMany("Rezervasyonlar")
+                        .HasForeignKey("OdaTipiId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("OdaTipi");
+                });
+
             modelBuilder.Entity("TurRez.Api.Models.SezonFiyati", b =>
                 {
                     b.HasOne("TurRez.Api.Models.OdaTipi", "OdaTipi")
@@ -298,6 +336,8 @@ namespace TurRez.Api.Migrations
 
             modelBuilder.Entity("TurRez.Api.Models.OdaTipi", b =>
                 {
+                    b.Navigation("Rezervasyonlar");
+
                     b.Navigation("SezonFiyatlari");
                 });
 
