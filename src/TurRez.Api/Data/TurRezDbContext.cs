@@ -83,6 +83,16 @@ namespace TurRez.Api.Data
 
 
 
+            modelBuilder.Entity<Rezervasyon>().HasData(
+            
+                new Rezervasyon { Id = 1, GirisTarihi = new DateOnly(2027, 7, 10), CikisTarihi = new DateOnly(2027, 7, 15), KisiSayisi = 2, OdaTipiId = 1 },
+                new Rezervasyon { Id = 2, GirisTarihi = new DateOnly(2027, 7, 1), CikisTarihi = new DateOnly(2027, 7, 5), KisiSayisi = 3, OdaTipiId = 5 },
+                new Rezervasyon { Id = 3, GirisTarihi = new DateOnly(2027, 7, 15), CikisTarihi = new DateOnly(2027, 7, 20), KisiSayisi = 2, OdaTipiId = 4 }
+
+            );
+
+
+
         }
 
 

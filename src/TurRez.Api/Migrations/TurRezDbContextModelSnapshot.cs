@@ -173,6 +173,32 @@ namespace TurRez.Api.Migrations
                     b.HasIndex("OdaTipiId");
 
                     b.ToTable("Rezervasyonlar");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CikisTarihi = new DateOnly(2027, 7, 15),
+                            GirisTarihi = new DateOnly(2027, 7, 10),
+                            KisiSayisi = 2,
+                            OdaTipiId = 1
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CikisTarihi = new DateOnly(2027, 7, 5),
+                            GirisTarihi = new DateOnly(2027, 7, 1),
+                            KisiSayisi = 3,
+                            OdaTipiId = 5
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CikisTarihi = new DateOnly(2027, 7, 20),
+                            GirisTarihi = new DateOnly(2027, 7, 15),
+                            KisiSayisi = 2,
+                            OdaTipiId = 4
+                        });
                 });
 
             modelBuilder.Entity("TurRez.Api.Models.SezonFiyati", b =>

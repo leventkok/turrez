@@ -66,3 +66,10 @@ Content-Type: application/json
   "yildiz": 3,
   "gecelikFiyat": -500
 }
+
+### Müsaitlik: 10-15 Temmuz, 2 kişi
+GET {{TurRez.Api_HostAddress}}/api/oteller/musaitlik?giris=2027-07-10&cikis=2027-07-15&kisi=2
+Accept: application/json
+
+
+

@@ -85,4 +85,12 @@ public class OtellerController : ControllerBase
     }
 
 
+    [HttpGet("musaitlik")]
+    public async Task<ActionResult<List<OdaTipi>>> Musaitlik(DateOnly giris, DateOnly cikis, int kisi)
+    {
+        var oteller = await _servis.MusaitOdaTipleriniGetirAsync(giris, cikis, kisi);
+
+        return Ok(oteller);
+    }
+
 }

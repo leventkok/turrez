@@ -56,7 +56,7 @@ namespace TurRez.Api.Services
                 .ThenInclude(k => k.SezonFiyatlari)
                 .FirstOrDefaultAsync(y => y.Id == id);
 
-            
+
             return otel;
 
         }
@@ -65,7 +65,7 @@ namespace TurRez.Api.Services
         {
             var otel = await _context.Oteller.FirstOrDefaultAsync(o => o.Id == id);
 
-            if(otel is null)
+            if (otel is null)
             {
                 return false;
             }
@@ -81,5 +81,22 @@ namespace TurRez.Api.Services
 
 
         }
+
+
+        public async Task<List<OdaTipi>> MusaitOdaTipleriniGetirAsync(DateOnly giris, DateOnly cikis, int kisisayisi)
+        {
+            return await _context.OdaTipleri
+                .Where(o => o.Kapasite >= kisisayisi)
+                .Where(o => !o.Rezervasyonlar.Any(r => r.GirisTarihi < cikis && r.CikisTarihi > giris))
+                .Include(y => y.Otel)
+                .Include(y => y.SezonFiyatlari)
+                .ToListAsync();
+        }
+
+
+
+
+
+
     }
 }
