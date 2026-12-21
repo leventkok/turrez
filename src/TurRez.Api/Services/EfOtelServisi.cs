@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TurRez.Api.Data;
 using TurRez.Api.Models;
-
+using TurRez.Domain.Entities;
 namespace TurRez.Api.Services
 
 

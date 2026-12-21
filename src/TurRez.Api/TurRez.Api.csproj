@@ -15,4 +15,9 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\TurRez.Infrastructure\TurRez.Infrastructure.csproj" />
+    <ProjectReference Include="..\TurRez.Application\TurRez.Application.csproj" />
+  </ItemGroup>
+
 </Project>

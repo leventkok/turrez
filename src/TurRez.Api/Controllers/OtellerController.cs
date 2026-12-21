@@ -2,8 +2,11 @@
 
 using TurRez.Api.Models;
 using TurRez.Api.Services;
+using TurRez.Domain.Entities;
+
 
 namespace TurRez.Api.Controllers;
+
 
 
 

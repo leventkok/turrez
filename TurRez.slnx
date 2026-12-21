@@ -1,5 +1,8 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/TurRez.Api/TurRez.Api.csproj" />
+    <Project Path="src/TurRez.Application/TurRez.Application.csproj" />
+    <Project Path="src/TurRez.Domain/TurRez.Domain.csproj" />
+    <Project Path="src/TurRez.Infrastructure/TurRez.Infrastructure.csproj" />
   </Folder>
 </Solution>

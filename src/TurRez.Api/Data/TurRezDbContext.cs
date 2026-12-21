@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using TurRez.Api.Models;
-
+using TurRez.Domain.Entities;
 namespace TurRez.Api.Data
 {
     public class TurRezDbContext : DbContext

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
+namespace TurRez.Domain.Entities
 
-namespace TurRez.Api.Models
 {
     public class SezonFiyati
     {

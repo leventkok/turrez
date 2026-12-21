@@ -1,8 +1,6 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-
-
-namespace TurRez.Api.Models;
+namespace TurRez.Domain.Entities;
 
 
 public class Otel
