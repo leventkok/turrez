@@ -1,4 +1,4 @@
-﻿namespace TurRez.Api.Models
+﻿namespace TurRez.Application.DTOs
 {
     public record MusaitOdaSonucu(
         int OdaTipiId,

@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-
-using TurRez.Api.Models;
-using TurRez.Api.Services;
+using TurRez.Application.DTOs;
+using TurRez.Application.Interfaces;
 using TurRez.Domain.Entities;
 
 

@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using TurRez.Api.Data;
 using TurRez.Api.Services;
+using TurRez.Application.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 

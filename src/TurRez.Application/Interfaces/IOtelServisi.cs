@@ -1,6 +1,6 @@
-﻿using TurRez.Api.Models;
+﻿using TurRez.Application.DTOs;
 using TurRez.Domain.Entities;
-namespace TurRez.Api.Services
+namespace TurRez.Application.Interfaces
 {
 
     public interface IOtelServisi
