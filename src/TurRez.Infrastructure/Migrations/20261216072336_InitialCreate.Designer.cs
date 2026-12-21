@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using TurRez.Api.Data;
+using TurRez.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace TurRez.Api.Migrations
+namespace TurRez.Infrastructure.Migrations
 {
     [DbContext(typeof(TurRezDbContext))]
     [Migration("20261216072336_InitialCreate")]
@@ -24,7 +24,7 @@ namespace TurRez.Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TurRez.Api.Models.Otel", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.Otel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()

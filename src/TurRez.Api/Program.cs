@@ -1,18 +1,17 @@
-using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using TurRez.Api.Data;
-using TurRez.Api.Services;
-using TurRez.Application.Interfaces;
+using TurRez.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
-builder.Services.AddScoped<IOtelServisi, EfOtelServisi>();
-builder.Services.AddDbContext<TurRezDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("TurRezDb")));
+
+
+var connectionString = builder.Configuration.GetConnectionString("TurRezDb") ?? throw new InvalidOperationException("TurRezDb connection string bulunamadı");
+builder.Services.AddInfrastructure(connectionString);
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 

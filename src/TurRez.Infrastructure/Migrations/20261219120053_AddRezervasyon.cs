@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace TurRez.Api.Migrations
+namespace TurRez.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class AddRezervasyon : Migration

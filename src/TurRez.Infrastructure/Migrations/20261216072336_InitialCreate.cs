@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace TurRez.Api.Migrations
+namespace TurRez.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class InitialCreate : Migration

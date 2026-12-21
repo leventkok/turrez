@@ -5,11 +5,11 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using TurRez.Api.Data;
+using TurRez.Infrastructure.Persistence;
 
 #nullable disable
 
-namespace TurRez.Api.Migrations
+namespace TurRez.Infrastructure.Migrations
 {
     [DbContext(typeof(TurRezDbContext))]
     [Migration("20261218092426_AddOdaTipiVeSezonFiyati")]
@@ -25,7 +25,7 @@ namespace TurRez.Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("TurRez.Api.Models.OdaTipi", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.OdaTipi", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -51,7 +51,7 @@ namespace TurRez.Api.Migrations
                     b.ToTable("OdaTipleri");
                 });
 
-            modelBuilder.Entity("TurRez.Api.Models.Otel", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.Otel", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -81,7 +81,7 @@ namespace TurRez.Api.Migrations
                     b.ToTable("Oteller");
                 });
 
-            modelBuilder.Entity("TurRez.Api.Models.SezonFiyati", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.SezonFiyati", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -109,9 +109,9 @@ namespace TurRez.Api.Migrations
                     b.ToTable("SezonFiyatlari");
                 });
 
-            modelBuilder.Entity("TurRez.Api.Models.OdaTipi", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.OdaTipi", b =>
                 {
-                    b.HasOne("TurRez.Api.Models.Otel", "Otel")
+                    b.HasOne("TurRez.Domain.Entities.Otel", "Otel")
                         .WithMany("OdaTipleri")
                         .HasForeignKey("OtelId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -120,9 +120,9 @@ namespace TurRez.Api.Migrations
                     b.Navigation("Otel");
                 });
 
-            modelBuilder.Entity("TurRez.Api.Models.SezonFiyati", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.SezonFiyati", b =>
                 {
-                    b.HasOne("TurRez.Api.Models.OdaTipi", "OdaTipi")
+                    b.HasOne("TurRez.Domain.Entities.OdaTipi", "OdaTipi")
                         .WithMany("SezonFiyatlari")
                         .HasForeignKey("OdaTipiId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -131,12 +131,12 @@ namespace TurRez.Api.Migrations
                     b.Navigation("OdaTipi");
                 });
 
-            modelBuilder.Entity("TurRez.Api.Models.OdaTipi", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.OdaTipi", b =>
                 {
                     b.Navigation("SezonFiyatlari");
                 });
 
-            modelBuilder.Entity("TurRez.Api.Models.Otel", b =>
+            modelBuilder.Entity("TurRez.Domain.Entities.Otel", b =>
                 {
                     b.Navigation("OdaTipleri");
                 });

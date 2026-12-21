@@ -1,8 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using TurRez.Application.DTOs;
-using TurRez.Application.Interfaces;
 using TurRez.Domain.Entities;
-namespace TurRez.Api.Data
+
+namespace TurRez.Infrastructure.Persistence
 {
     public class TurRezDbContext : DbContext
     {

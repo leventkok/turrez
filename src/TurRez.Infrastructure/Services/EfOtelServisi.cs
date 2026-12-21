@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using TurRez.Api.Data;
 using TurRez.Application.DTOs;
 using TurRez.Application.Interfaces;
 using TurRez.Domain.Entities;
-namespace TurRez.Api.Services
+using TurRez.Infrastructure.Persistence;    
+
+namespace TurRez.Infrastructure.Services
 
 
 {
